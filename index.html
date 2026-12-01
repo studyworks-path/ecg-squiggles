@@ -828,6 +828,15 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:700}
 .credit-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:6px 0 12px}
 .credit-pill{font-size:1rem}
 
+/* the student's paramedic in place of the lecturer photos */
+.av-pic{display:block;overflow:hidden}
+.av-pic svg{width:100%;height:100%;display:block}
+.av-pic.done-pic{aspect-ratio:260/280;height:auto;border-radius:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.kapai .kp-art .av-pic{width:100%;height:100%;border-radius:50%;background:#fff;border:3px solid #fff;box-sizing:border-box}
+.kapai .kp-art.photo .av-pic{position:absolute;left:0;bottom:-.05em;width:100%;height:auto;aspect-ratio:260/280;border:0;border-radius:0;background:none;overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));animation:popUp .6s cubic-bezier(.2,.9,.3,1.3) 80ms both}
+.sc-host .av-pic{height:128px;width:auto;aspect-ratio:260/280;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+@media (prefers-reduced-motion:reduce){.kapai .kp-art.photo .av-pic{animation:none}}
+
 </style>
 </head>
 <body>
@@ -869,7 +878,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:700}
   <div class="share-face"><div class="sc-art" id="scArt" aria-hidden="true"></div><p class="sc-kicker">Six Step · ECG interpretation</p><p class="sc-name" id="scName"></p><p class="sc-stats" id="scStats"></p><p class="sc-date" id="scDate"></p></div>
   <p class="sc-tip">Take a screenshot to share it.</p><button class="btn primary" id="scClose">Done</button></div></div>
 <div class="levelup" id="scoreCard" hidden><div class="lu-card" role="dialog" aria-modal="true" aria-labelledby="scoreGame">
-  <div class="share-face score-face" id="scoreFace"><div class="sc-host"><img id="scoreHost" alt=""></div><p class="sc-kicker">Six Step · ECG interpretation</p><p class="sc-game" id="scoreGame"></p><p class="sc-big" id="scoreNum">0</p><p class="sc-unit" id="scoreUnit"></p>
+  <div class="share-face score-face" id="scoreFace"><div class="sc-host" id="scoreHost"></div><p class="sc-kicker">Six Step · ECG interpretation</p><p class="sc-game" id="scoreGame"></p><p class="sc-big" id="scoreNum">0</p><p class="sc-unit" id="scoreUnit"></p>
   <div class="sc-chips"><span class="sc-chip" id="scoreLec"></span><span class="sc-chip" id="scoreCap"></span></div><p class="sc-best" id="scoreBest"></p><span class="sc-new" id="scoreNew" hidden>New personal best!</span><p class="sc-date" id="scoreDate"></p></div>
   <p class="sc-tip">Take a screenshot to show your friends.</p><button class="btn primary" id="scoreDone">Done</button></div></div>
 <div class="levelup" id="helpSheet" hidden><div class="lu-card sheet-card set-card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -2648,9 +2657,56 @@ function checkLevel() { const st = levelStats(); const best = store.get("level",
 function initStation() {
   if (!window.Station) return;
   Station.init({ appId: "ecg", title: "Your station",
+    name: () => myName(), streak: () => currentStreak(), streakFreeze: true,
+    badgeHow: { badge_first: "Finish your first ECG in Six Step or Worked cases.", badge_ten: "Finish 10 ECGs in Six Step or Worked cases.",
+      badge_weak: "Redo a worked case you slipped up on and get every step right.", badge_all: `Finish all ${WORKED.length} worked cases.` },
     howText: "In Six Step and Worked cases you get 3 credits for each step you get right, and a 15 credit bonus when every step of an ECG is right. You also get 20 for meeting your daily goal and 75 for each level up. A worked case only earns credits the first time you do it each day.",
     backPay: () => { try { const st = levelStats(); return 3 * st.learned + 75 * store.get("level", 0); } catch (e) { return 0; } } });
+  useFreezes();
+  checkBadges(true);
+  // the paramedic may have new gear when the station closes
+  const ov = document.getElementById("stkOverlay");
+  if (ov && window.MutationObserver) new MutationObserver(() => { if (ov.hidden) refreshAvatars(); }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
 }
+// Missed days since the streak was last kept: spend one freeze per day, but only if that saves a streak.
+function useFreezes() {
+  const have = Station.streakFreezes(); if (!have) return;
+  const missed = []; let d = addDays(dayStr(), -1);
+  while (!dayRec(d).met && missed.length <= have) { missed.push(d); d = addDays(d, -1); }
+  if (!missed.length || missed.length > have || !dayRec(d).met) return;
+  let used = 0;
+  for (const m of missed) { if (!Station.useStreakFreeze()) break; daily.days[m] = { n: 0, met: true, frozen: true }; used++; }
+  if (!used) return;
+  saveDaily();
+  const st = currentStreak();
+  setTimeout(() => toast(used === 1 ? `A streak freeze covered yesterday, so your ${st}-day streak is safe.` : `${used} streak freezes covered the days you missed, so your ${st}-day streak is safe.`), 700);
+}
+
+/* ---------------- your paramedic (from the station kit) ---------------- */
+// Stands in for Joey's photo. thumbs: 0 = just the head, 1 = one thumb up, 2 = two thumbs up.
+const AV_SKIN = "#f1b08f", AV_LINE = "#d98f70";
+function avGlove() {
+  try { const w = JSON.parse(localStorage.getItem("station.ecg.v1") || "{}"); return ({ bluegloves: "#5b8fd8", purplegloves: "#8a62d9", rainbowgloves: "url(#avRb)" })[w.eq && w.eq.gloves] || ""; } catch (e) { return ""; }
+}
+function avThumb(x, flip, glove) {
+  const f = glove || AV_SKIN, ln = glove ? "rgba(0,0,0,.28)" : AV_LINE;
+  return `<g transform="translate(${x} 128) scale(${flip ? -1 : 1} 1) rotate(-8) scale(1.25)" stroke="${ln}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="6" y="62" width="30" height="40" rx="6" fill="${f}"/><rect x="0" y="28" width="46" height="42" rx="12" fill="${f}"/>
+    <path d="M6 32 Q2 6 12 0 Q22 -4 23 10 L22 32 Z" fill="${f}"/><path d="M4 42 H30 M4 52 H30 M6 62 H30" fill="none"/></g>`;
+}
+function avatarSVG(thumbs) {
+  const svg = window.Station ? Station.avatar() : ""; if (!svg || !thumbs) return svg;
+  const inner = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, ""); const g = avGlove();
+  const defs = g ? `<defs><linearGradient id="avRb" x1="0" y1="0" x2="0" y2="1">${["#e8423f", "#f39a1e", "#f6d31c", "#3fae4f", "#2f7fd8", "#8a4bd0"].map((c, i) => `<stop offset="${i / 5}" stop-color="${c}"/>`).join("")}</linearGradient></defs>` : "";
+  return `<svg viewBox="-30 -46 260 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your lecturer">${defs}${inner}${avThumb(150, false, g)}${thumbs === 2 ? avThumb(50, true, g) : ""}</svg>`;
+}
+// HTML for the picture; falls back to Joey's photos if the station kit didn't load
+function hostPic(thumbs, cls = "", style = "", label = false) {
+  const svg = avatarSVG(thumbs);
+  if (!svg) return `<img class="${cls}" src="${thumbs === 2 ? POP_TWO : thumbs === 1 ? POP_ONE : HOST_FACE}" alt="${label ? "Your lecturer" : ""}"${style ? ` style="${style}"` : ""}>`;
+  return `<span class="av-pic ${cls}${thumbs ? " thumbs" : ""}" data-av="${thumbs}"${label ? "" : ' aria-hidden="true"'}${style ? ` style="${style}"` : ""}>${svg}</span>`;
+}
+function refreshAvatars() { $$("[data-av]").forEach(el => { const svg = avatarSVG(+el.dataset.av); if (svg) el.innerHTML = svg; }); }
 function levelProgress(st) {
   const next = LEVELS[st.lv + 1];
   if (!next) return { have: 1, need: 1, txt: "Top level reached. Whetū nui!" };
@@ -2672,10 +2728,8 @@ function kaPai(tier, text) {
   $("#kapaiSub").textContent = myName() ? `Keep practising, ${myName()}. You've got this.` : "Keep practising, you've got this.";
   const kp = $("#kpArt"); kp.innerHTML = "";
   const thumbs = tier === "whetu" ? 2 : (tier === "ka" || tier === "tino") ? 1 : 0;
-  const pic = document.createElement("img"); pic.alt = "";
-  pic.src = thumbs === 2 ? POP_TWO : thumbs === 1 ? POP_ONE : HOST_FACE;
   kp.className = "kp-art" + (thumbs ? " photo" : "");
-  kp.appendChild(pic);
+  kp.innerHTML = hostPic(thumbs);
   el.classList.remove("show", "ka", "tino", "whetu", "kaha", "has-photo", "long", "longer");
   const len = $("#kapaiText").textContent.length;
   if (len > 17) el.classList.add("longer"); else if (len > 11) el.classList.add("long");
@@ -3340,11 +3394,13 @@ function runSixCase(root, c, ecgHTML, o = {}) {
     store.set("cases-done", store.get("cases-done", 0) + 1);
     const perfect = got === graded.length && graded.length >= 5;
     const objective = log.filter(x => x.ok !== null && x.q.kind !== "say");
+    if (o.rewardKey) noteWorked(o.rewardKey, objective.length > 0 && objective.every(x => x.ok));
+    checkBadges(false);
     if (canEarn && objective.length >= 5 && objective.every(x => x.ok)) Station.earn(15, "for getting every step right");
     if (o.rewardKey) { const d = store.get("credit-cases", {}); Object.keys(d).forEach(k => { if (d[k] !== today) delete d[k]; }); d[o.rewardKey] = today; store.set("credit-cases", d); }
     const credits = window.Station ? Station.roundCredits() : 0;
     const creditHTML = window.Station ? `<div class="credit-row"><span class="stk-pill credit-pill">+${credits} credits</span>${!canEarn && o.rewardKey ? '<span class="small">You did this case earlier today, so no credits this time.</span>' : ""}<button class="btn" id="sxStation">Your station</button></div>` : "";
-    $("#sxCard").outerHTML = `<div class="card done" id="sxCard"><img class="done-pic" src="${POP_ONE}" alt="" style="width:110px">
+    $("#sxCard").outerHTML = `<div class="card done" id="sxCard">${hostPic(1, "done-pic", "width:110px")}
       <h2>${got} / ${graded.length}</h2><p>${perfect ? hey("Whetū nui! Every step right.") : got / graded.length >= 0.75 ? hey("Tino pai!") : hey("Kia kaha. Every ECG makes the next one easier.")}</p>
       ${creditHTML}<div class="interp-model">${esc(o.model || modelInterp(c))}</div>${o.after || ""}
       <ul class="result-list">${log.map(x => `<li class="${x.ok === null ? "neutral" : x.ok ? "ok" : "no"}"><span class="mk">${x.ok === null ? "•" : x.ok ? "✓" : "✗"}</span><span>${x.q.step === 7 ? "Interpretation" : "Step " + x.q.step + ": " + esc(x.q.title)}</span></li>`).join("")}</ul>
@@ -3805,7 +3861,7 @@ function initRace(host, onExit) {
       clearInterval(timer);
       const best = store.get("race-best", {}); if (best[rid] == null || got > best[rid]) { best[rid] = got; store.set("race-best", best); }
       const pct = got / stations.length;
-      host.innerHTML = `<div class="card done"><img class="done-pic" src="${POP_TWO}" alt="" style="width:110px"><h2>${got} / ${stations.length}</h2>
+      host.innerHTML = `<div class="card done">${hostPic(2, "done-pic", "width:110px")}<h2>${got} / ${stations.length}</h2>
         <p>${pct === 1 ? hey("Whetū nui! A clean race.") : pct >= 0.75 ? hey("Tino pai!") : hey("Kia kaha. Run it again.")}</p>
         <ul class="result-list">${log.map(x => `<li class="${x.ok ? "ok" : "no"}"><span class="mk">${x.ok ? "✓" : "✗"}</span><span>Station ${esc(x.s.n)}: ${esc(x.s.q)}</span></li>`).join("")}</ul>
         <div class="row"><button class="btn primary" id="rcAgain">Run it again</button><button class="btn" id="rcPick">Choose a race</button></div></div>`;
@@ -3816,6 +3872,23 @@ function initRace(host, onExit) {
   };
   host._stop = () => clearInterval(host._t);
   pickRace();
+}
+
+/* ---- station badges ----
+   First shift: first ECG finished (Six Step or a worked case). Ten done: 10 ECGs finished.
+   Weak spot cleared: a worked case with a step wrong, later redone with every step right. Full set: every worked case finished. */
+function noteWorked(key, clean) {
+  const w = store.get("worked", {}); const r = w[key] || {};
+  w[key] = { miss: r.miss || !clean ? 1 : 0, cleared: r.cleared || (clean && r.miss) ? 1 : 0 };
+  store.set("worked", w);
+}
+function checkBadges(quiet) {
+  if (!window.Station) return;
+  const n = store.get("cases-done", 0), w = store.get("worked", {});
+  if (n >= 1) Station.unlock("badge_first", quiet);
+  if (n >= 10) Station.unlock("badge_ten", quiet);
+  if (Object.values(w).some(r => r.cleared)) Station.unlock("badge_weak", quiet);
+  if (WORKED.every(x => w["w" + x.id])) Station.unlock("badge_all", quiet);
 }
 
 /* ===================== Hands-on tools (Learn tab) =====================
@@ -4220,7 +4293,7 @@ function initDrills() {
     };
     const finish = () => {
       const best = store.get("drill.best." + d.id, 0); const isBest = got > best; if (isBest) store.set("drill.best." + d.id, got);
-      root.innerHTML = `<div class="card done"><img class="done-pic" src="${got >= 9 ? POP_TWO : POP_ONE}" alt="" style="width:110px"><h2>${got} / ${N}</h2><p>${got === N ? hey("Whetū nui! Perfect.") : isBest ? hey("New personal best!") : got >= 7 ? hey("Tino pai!") : hey("Kia kaha. Go again.")}</p><div class="row"><button class="btn primary" id="dqAgain">Go again</button><button class="btn" id="dqMenu">All drills</button></div></div>`;
+      root.innerHTML = `<div class="card done">${hostPic(got >= 9 ? 2 : 1, "done-pic", "width:110px")}<h2>${got} / ${N}</h2><p>${got === N ? hey("Whetū nui! Perfect.") : isBest ? hey("New personal best!") : got >= 7 ? hey("Tino pai!") : hey("Kia kaha. Go again.")}</p><div class="row"><button class="btn primary" id="dqAgain">Go again</button><button class="btn" id="dqMenu">All drills</button></div></div>`;
       if (got === N) kaPai("whetu");
       $("#dqAgain").onclick = () => run(d); $("#dqMenu").onclick = menu;
     };
@@ -4251,7 +4324,7 @@ function initQuiz() {
       $("#qzQuit").onclick = setup;
       askCard($("#qzCard"), items[i], ok => { i++; if (ok) { got++; streak++; } else streak = 0; praise({ ok, day: recordAnswer(ok), run: streak }); const nb = $("#qzNext"); nb.hidden = false; nb.textContent = i >= items.length ? "Finish" : "Next"; nb.onclick = next; nb.focus({ preventScroll: true }); });
     };
-    const done = () => { root.innerHTML = `<div class="card done"><img class="done-pic" src="${POP_ONE}" alt="" style="width:110px"><h2>${got} / ${items.length}</h2><p>${got === items.length ? hey("Whetū nui!") : hey("Ka pai. Keep going.")}</p><div class="row"><button class="btn primary" id="qzAgain">Go again</button><button class="btn" id="qzBack">Back</button></div></div>`; $("#qzAgain").onclick = () => mcqRun(mode); $("#qzBack").onclick = setup; };
+    const done = () => { root.innerHTML = `<div class="card done">${hostPic(1, "done-pic", "width:110px")}<h2>${got} / ${items.length}</h2><p>${got === items.length ? hey("Whetū nui!") : hey("Ka pai. Keep going.")}</p><div class="row"><button class="btn primary" id="qzAgain">Go again</button><button class="btn" id="qzBack">Back</button></div></div>`; $("#qzAgain").onclick = () => mcqRun(mode); $("#qzBack").onclick = setup; };
     next(); window.scrollTo(0, 0);
   };
   const shortRun = () => {
@@ -4316,7 +4389,7 @@ function initReview() {
     const flame = '<svg class="flame-i" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 1c1 4.5 6.5 7.5 6.5 14.2A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.8c0-3 1.5-4.9 3-6.3.3 2 1.2 3.3 2.4 3.9C10.4 9 10.6 4.6 12 1z"/></svg>';
     root.innerHTML = `
       <div class="card hero home-hero">
-        <div class="hero-top"><img class="host-face" src="${HOST_FACE}" alt="Your lecturer"><div class="bubble"><p class="greet-main">${myName() ? `Kia ora ${esc(myName())}! Nau mai, haere mai.` : "Kia ora! Nau mai, haere mai."}</p><p class="greet-sub">${sub}</p></div>${HERO_HEART}</div>
+        <div class="hero-top">${hostPic(0, "host-face", "", true)}<div class="bubble"><p class="greet-main">${myName() ? `Kia ora ${esc(myName())}! Nau mai, haere mai.` : "Kia ora! Nau mai, haere mai."}</p><p class="greet-sub">${sub}</p></div>${HERO_HEART}</div>
         <p class="hero-kicker">Start here · Today's spaced review</p>
         ${n ? `<h2 class="review-main">${n} ${n === 1 ? "card" : "cards"} to review today</h2><p class="small">${due.length} due · ${fresh.length} new${freshT ? ` (${esc(freshT)})` : ""}${held ? ` · ${held} more held until tomorrow` : ""}</p>
           <button class="btn primary big-btn" id="rv-start">Start review</button>`
@@ -4354,7 +4427,7 @@ function initReview() {
     $("#rv-quit").onclick = home;
     runCards($("#rv-play"), qs, { onDone: ({ good, total }) => {
       const { due, fresh } = cardQueue();
-      $("#rv-play").innerHTML = `<div class="card done"><img class="done-pic" src="${POP_ONE}" alt="" style="width:110px"><h2>${good} / ${total}</h2><p>Review done. ${getStreak().met ? "Daily goal met" + (getStreak().cur > 1 ? `, ${getStreak().cur} days in a row` : "") + "." : `${getStreak().n} of ${getStreak().goal} towards today's goal.`} Cards you marked Again come back tomorrow.</p>
+      $("#rv-play").innerHTML = `<div class="card done">${hostPic(1, "done-pic", "width:110px")}<h2>${good} / ${total}</h2><p>Review done. ${getStreak().met ? "Daily goal met" + (getStreak().cur > 1 ? `, ${getStreak().cur} days in a row` : "") + "." : `${getStreak().n} of ${getStreak().goal} towards today's goal.`} Cards you marked Again come back tomorrow.</p>
         <div class="row">${due.length + fresh.length ? `<button class="btn primary" id="rv-again">Keep going (${due.length + fresh.length} left)</button>` : ""}<button class="btn" id="rv-six2">Try a Six Step ECG</button><button class="btn" id="rv-home">Home</button></div></div>`;
       const ag = $("#rv-again"); if (ag) ag.onclick = () => run([...due, ...fresh]);
       $("#rv-six2").onclick = () => { location.hash = "sixstep"; show("sixstep"); };
@@ -4521,7 +4594,7 @@ function ksEndShift() {
   ks.left = 0; ks.done = true; ksStopTimer();
   const isBest = ks.total > ks.best; if (isBest) { ks.best = ks.total; store.set(bestKey(), ks.best); }
   setLobby(true);
-  gamesRoot().innerHTML = `<div class="card done"><img class="done-pic" src="${POP_ONE}" alt="" style="width:110px">
+  gamesRoot().innerHTML = `<div class="card done">${hostPic(1, "done-pic", "width:110px")}
     <h2>${isBest && ks.total ? `${hey("Whetū nui!")} New best` : ks.total ? hey("Mahi pai!") : "Time!"}</h2><p class="hs-score">${plural(ks.total, "answer")}</p>
     <p class="small">${isBest && ks.total ? `That's your best ${ks.sec / 60} min shift for ${pickLabel(ks.pick)} yet.` : `Your best ${ks.sec / 60} min shift for ${pickLabel(ks.pick)}: ${plural(ks.best, "answer")}.`}</p>
     <div class="row"><button class="btn primary" id="ksAgain">New shift</button><button class="btn" id="ksCardBtn">Show my score card</button><button class="btn" data-home>Home</button></div></div>`;
@@ -4529,7 +4602,7 @@ function ksEndShift() {
   if (ks.total) kaPai(isBest ? "whetu" : "tino"); clockCard(isBest && ks.total > 0); window.scrollTo(0, 0);
 }
 function openScoreCard(o) {
-  $("#scoreFace").className = "share-face score-face " + o.mode; $("#scoreHost").src = o.isBest ? POP_TWO : POP_ONE;
+  $("#scoreFace").className = "share-face score-face " + o.mode; $("#scoreHost").innerHTML = hostPic(o.isBest ? 2 : 1);
   $("#scoreGame").textContent = o.mode === "clock" ? "Beat the clock" : "Time critical";
   $("#scoreNum").textContent = o.num; $("#scoreUnit").textContent = o.unit; $("#scoreLec").textContent = o.lec; $("#scoreCap").textContent = o.cap;
   $("#scoreBest").textContent = "Personal best: " + o.best; $("#scoreNew").hidden = !o.isBest; $("#scoreDate").textContent = niceDate();
@@ -4625,7 +4698,7 @@ function hsFinish() {
 function hsResults() {
   setLobby(true);
   const got = hs.log.filter(x => x.got).length, passed = hs.log.length - got; const perMin = got / (hs.seconds / 60);
-  gamesRoot().innerHTML = `<div class="card done"><img class="done-pic" src="${POP_ONE}" alt="" style="width:110px"><h2>${perMin >= 6 ? "Whetū nui!" : perMin >= 4 ? "Tino pai!" : got ? "Mahi pai!" : "Time's up"}</h2><p class="hs-score">${plural(got, "card")}</p><p class="small">${passed ? passed + " passed." : hs.log.length ? "No passes." : "No cards played."}</p>
+  gamesRoot().innerHTML = `<div class="card done">${hostPic(1, "done-pic", "width:110px")}<h2>${perMin >= 6 ? "Whetū nui!" : perMin >= 4 ? "Tino pai!" : got ? "Mahi pai!" : "Time's up"}</h2><p class="hs-score">${plural(got, "card")}</p><p class="small">${passed ? passed + " passed." : hs.log.length ? "No passes." : "No cards played."}</p>
     <ul class="hs-list">${hs.log.map(x => `<li class="${x.got ? "got" : "pass"}"><span class="mk">${x.got ? "✓" : "–"}</span><span>${esc(x.it.t)}</span></li>`).join("")}</ul>
     <div class="row"><button class="btn primary" id="hsAgain">Next player</button><button class="btn" id="hsSettings">Change settings</button><button class="btn" data-home>Home</button></div></div>`;
   $("#hsAgain").onclick = () => { hsSetup(); $("#hsShowDesc").checked = hs.showDesc; $("#hsSound").checked = hs.sound; hsStart(); };
