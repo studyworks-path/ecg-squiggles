@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#fbf3f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16141d" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22rb%22%20x1=%220%22%20x2=%221%22%20y1=%220%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8384f%22/%3E%3Cstop%20offset=%22.2%22%20stop-color=%22%23f28c28%22/%3E%3Cstop%20offset=%22.38%22%20stop-color=%22%23f5c400%22/%3E%3Cstop%20offset=%22.58%22%20stop-color=%22%232fb35c%22/%3E%3Cstop%20offset=%22.78%22%20stop-color=%22%232d7fe0%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%237a4fd0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22url%28%23rb%29%22/%3E%3Cg%20transform=%22translate%28256%20256%29%20scale%281%29%20translate%28-256%20-256%29%22%3E%3Cg%20transform=%22translate%28256%20256%29%20scale%28.87%29%20translate%28-256%20-256%29%22%3E%3Cg%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cg%20stroke=%22%231d1a2e%22%3E%3Cpath%20d=%22M48%20288H144L184%20184L248%20408L312%20104L360%20288H464%22%20stroke-width=%2280%22/%3E%3C/g%3E%3Cg%20stroke=%22%23fff%22%3E%3Cpath%20d=%22M48%20288H144L184%20184L248%20408L312%20104L360%20288H464%22%20stroke-width=%2246%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23e8384f%27/%3E%3Cstop%20offset%3D%27.2%27%20stop-color%3D%27%23f28c28%27/%3E%3Cstop%20offset%3D%27.4%27%20stop-color%3D%27%23f5c400%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%232fb35c%27/%3E%3Cstop%20offset%3D%27.8%27%20stop-color%3D%27%232d7fe0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237a4fd0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M6%2036h12l5-13%208%2028%208-38%206%2023h13%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%276%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -646,7 +646,7 @@ body.dys .ref summary .routes{order:3}
 @media (max-width:520px){.hero-top{flex-wrap:wrap}.hero-amb{width:auto;height:64px;margin-left:auto}.hero-top .bubble{flex-basis:100%;order:1}.hero-top .bubble::before{left:30px;top:-8px;transform:rotate(135deg)}}
 
 /* ===== Six Step additions ===== */
-.brand h1 .cross svg{width:.92em;height:.92em;display:block}
+.brand h1 .cross svg{width:.72em;height:.72em;display:block}
 .wrap{max-width:820px}
 /* ECG frame */
 .ecg-frame{margin:0;display:grid;gap:6px}
@@ -868,13 +868,37 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:700}
 @media (prefers-reduced-motion:reduce){#stkStage .st-tap.dancing,.av-pic.dancing,img.dancing{animation:none}}
 .how{margin-top:8px;padding:.55rem .85rem;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 10px 10px 0;font-size:.92rem;line-height:1.45}
 
+/* pronunciations (pron.js) */
+.hs-say{margin:.1rem 0 .3rem;font-size:clamp(1rem,min(3.4vw,4.2vh),1.6rem);font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.85)}
+.hs-say:empty{display:none}
+.hs-list-say{display:block;font-size:.8rem;opacity:.7;font-weight:600}
+.say-it{margin:10px 0 4px;padding:.55rem .8rem;border-radius:12px;background:var(--paper);border:1px dashed var(--line);display:grid;gap:4px;font-size:.92rem;line-height:1.35}
+.say-it .say-lbl{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.say-it .say-pron{color:var(--muted,#666);letter-spacing:.01em}
+
+/* explainer videos */
+.vid-explainer{display:inline-flex;align-items:center;gap:10px;text-decoration:none;text-align:left}
+.vid-explainer span{display:grid;line-height:1.2}
+.vid-explainer small{font-weight:500;opacity:.75;font-size:.8rem}
+.step-vid{margin:2px 0 10px}
+body.vid-lock{overflow:hidden}
+.vid-modal{position:fixed;inset:0;z-index:2000;background:rgba(15,12,30,.72);display:grid;place-items:center;padding:16px}
+.vid-modal[hidden]{display:none}
+.vid-card{width:min(860px,100%);background:var(--paper);border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vid-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.vid-head h2{margin:0;font-size:1.02rem;line-height:1.3}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-foot{margin:10px 2px 0;font-size:.92rem}
+.vid-foot a{font-weight:700}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1><span class="cross" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 54H27L34.500 34.500L46.500 76.500L58.500 19.500L67.500 54H87" stroke="#1d1a2e" stroke-width="18"/><path d="M9 54H27L34.500 34.500L46.500 76.500L58.500 19.500L67.500 54H87" stroke="#fff" stroke-width="9"/></svg></span>Six Step</h1>
+      <h1><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 13h5l2-5 3 11 3-15 2.5 9H23"/></svg></span>Six Step</h1>
       <p>The 6-step method for 12-lead ECGs · PARA706</p>
     </div>
     <div class="head-actions"><button class="music-btn help-btn" id="helpBtn" aria-label="How Six Step works" title="How it works" aria-haspopup="dialog">?</button><button class="music-btn" id="settingsBtn" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button class="music-btn" id="musicBtn" aria-pressed="true" aria-label="Lobby music" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button><div class="streak" id="streak" role="status"></div></div>
@@ -926,7 +950,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:700}
 <div class="hs-play" id="hsPlay" hidden>
   <button type="button" class="hs-zone top" id="hsGot">▲ Got it</button>
   <button type="button" class="hs-zone bottom" id="hsPass">Pass ▼</button>
-  <div class="hs-center" aria-live="polite"><div class="hs-timer" id="hsTimer"></div><p class="hs-term" id="hsTerm"></p><p class="hs-desc" id="hsDesc"></p></div>
+  <div class="hs-center" aria-live="polite"><div class="hs-timer" id="hsTimer"></div><p class="hs-term" id="hsTerm"></p><p class="hs-say" id="hsSay"></p><p class="hs-desc" id="hsDesc"></p></div>
   <button type="button" class="hs-end" id="hsEnd">End</button><div class="hs-count" id="hsCount"></div>
 </div>
 <script src="station-kit.js?v=2026-12-10eg"></script>
@@ -2043,7 +2067,8 @@ const VIDEOS = {
   blood: { url: "https://youtu.be/Tk-ODL6jPwY", title: "Blood flow through the heart" },
   ap: { url: "https://youtu.be/yGfzj_c5r2Y", title: "Cardiac Myocyte Action Potential Explained" },
   axis: { url: "https://youtu.be/pfMj0RvFEHQ", title: "How to calculate Cardiac Axis" },
-  waves: { url: "https://youtu.be/JP6-n8EbwRo", title: "Cardiac conduction system and the ECG: what do the bumps and squiggles mean?" }
+  waves: { url: "https://youtu.be/JP6-n8EbwRo", title: "Cardiac conduction system and the ECG: what do the bumps and squiggles mean?" },
+  hyperk: { url: "https://youtu.be/OSKPzJvX-TM", title: "Hyperkalaemia and peaked T waves" }
 };
 const VIDEO_LINKS = [
   { phrase: "conduction system", v: "conduction" },
@@ -2055,7 +2080,7 @@ const VIDEO_LINKS = [
   { phrase: "Thumbs up", v: "axis" },
   { phrase: "bumps and squiggles", v: "waves" }
 ];
-const TOPIC_VIDEOS = { sixstep: ["song"], heart: ["conduction", "blood"], ap: ["ap"], axis: ["axis"], waves: ["waves"] };
+const TOPIC_VIDEOS = { sixstep: ["song"], heart: ["blood", "conduction"], ap: ["ap"], axis: ["axis"], waves: ["waves"], lytes: ["hyperk"] };
 
 /* Ben's 6-step song, split by step so each step can show its lines. */
 const SONG = [
@@ -2459,6 +2484,320 @@ HS_TERMS.push(...[
   ["Tetralogy of Fallot", "Four defects."], ["HCM", "Young athletes, sudden death."], ["Torsades de pointes", "Twisting VT."], ["Bigeminy", "Every second beat."], ["Eisenmenger", "The shunt reverses."]
 ].map(([t, d]) => ({ t, d })));
 
+/* =========================================================
+   Pronunciations for the cardiology terms in Six Step, in NZ English.
+   CAPITALS = the stressed syllable. Letter abbreviations are spelt as letters (KYOO TEE SEE).
+   Shown under Hot Seat terms and on review cards, and used to build the PARA706 pronunciation guide.
+   [term, sounds like, topic id, (optional) other wordings the app uses, for matching]
+   ========================================================= */
+const PRON = [
+  // ECG paper and calibration
+  ["Isoelectric line", "ai·soh·i·LEK·trik LAIN", "paper"],
+  ["Calibration pulse", "ka·li·BRAY·shuhn PUHLS", "paper"],
+  ["Large box", "LAHJ BOKS", "paper"],
+  ["Small box", "SMAWL BOKS", "paper"],
+  ["Amplitude", "AM·pli·tyood", "paper"],
+  ["Electrode", "i·LEK·trohd", "paper"],
+  ["Deflection", "di·FLEK·shuhn", "paper"],
+  // The waves and what they show
+  ["P wave", "PEE WAYV", "waves"],
+  ["PR interval", "PEE AH IN·tuh·vuhl", "waves"],
+  ["QRS complex", "KYOO AH ES KOM·pleks", "waves"],
+  ["ST segment", "ES TEE SEG·muhnt", "waves"],
+  ["T wave", "TEE WAYV", "waves"],
+  ["J point", "JAY POYNT", "waves"],
+  ["Depolarisation", "dee·poh·luh·rai·ZAY·shuhn", "waves"],
+  ["Repolarisation", "ree·poh·luh·rai·ZAY·shuhn", "waves"],
+  ["Equiphasic", "ee·kwi·FAY·zik", "waves"],
+  ["Myocardium", "mai·oh·KAH·dee·uhm", "waves"],
+  // Normal values
+  ["QT interval", "KYOO TEE IN·tuh·vuhl", "values"],
+  ["QTc", "KYOO TEE SEE", "values"],
+  // The 6-step method
+  ["Morphology", "maw·FOL·uh·jee", "sixstep"],
+  ["Ischaemia", "i·SKEE·mee·uh", "sixstep"],
+  ["Hypertrophy", "hai·PER·truh·fee", "sixstep"],
+  ["Intraventricular conduction delay", "in·truh·ven·TRIK·yuh·luh kuhn·DUHK·shuhn di·LAY", "sixstep"],
+  // Step 1: General impressions
+  ["R-wave progression", "AH WAYV pruh·GRESH·uhn", "step1"],
+  ["aVR", "AY VEE AH", "step1"],
+  // Step 2: The systematic look
+  ["Pathological Q wave", "path·uh·LOJ·i·kuhl KYOO WAYV", "step2"],
+  ["Premature ventricular contraction (PVC)", "PREM·uh·chuh ven·TRIK·yuh·luh kuhn·TRAK·shuhn", "step2"],
+  ["Tachycardia", "ta·ki·KAH·dee·uh", "step2"],
+  ["Bradycardia", "bra·di·KAH·dee·uh", "step2"],
+  ["ST elevation", "ES TEE e·luh·VAY·shuhn", "step2"],
+  ["ST depression", "ES TEE di·PRESH·uhn", "step2"],
+  ["Myocardial infarction", "mai·oh·KAH·dee·uhl in·FAHK·shuhn", "step2"],
+  // Vectors, leads and axis
+  ["Vector", "VEK·tuh", "axis"],
+  ["Thumbs-up rule", "THUHMZ UHP ROOL", "axis"],
+  ["Left axis deviation", "LEFT AK·sis dee·vee·AY·shuhn", "axis"],
+  ["Right axis deviation", "RAIT AK·sis dee·vee·AY·shuhn", "axis"],
+  ["Extreme axis deviation", "ik·STREEM AK·sis dee·vee·AY·shuhn", "axis"],
+  ["Augmented leads", "awg·MEN·tid LEEDZ", "axis"],
+  ["Precordial leads", "pree·KAW·dee·uhl LEEDZ", "axis"],
+  ["Coronal view", "kuh·ROH·nuhl VYOO", "axis"],
+  ["Transverse view", "tranz·VERS VYOO", "axis"],
+  // Contiguous leads and territories
+  ["Contiguous leads", "kuhn·TIG·yoo·uhs LEEDZ", "terr"],
+  ["Reciprocal change", "ri·SIP·ruh·kuhl CHAYNJ", "terr"],
+  ["Inferior STEMI", "in·FEER·ee·uh STEM·ee", "terr"],
+  ["Lateral wall", "LAT·uh·ruhl WAWL", "terr"],
+  ["Septum", "SEP·tuhm", "terr"],
+  ["Anteroseptal", "an·tuh·roh·SEP·tuhl", "terr"],
+  ["Anterolateral", "an·tuh·roh·LAT·uh·ruhl", "terr"],
+  ["Inferoposterior", "in·fuh·roh·pos·TEER·ee·uh", "terr"],
+  ["Posterior", "pos·TEER·ee·uh", "terr"],
+  ["Left anterior descending artery (LAD)", "LEFT an·TEER·ee·uh di·SEN·ding AH·tuh·ree", "terr"],
+  ["Right coronary artery (RCA)", "RAIT KOR·uh·nuh·ree AH·tuh·ree", "terr"],
+  ["Circumflex", "SER·kuhm·fleks", "terr"],
+  ["V4R", "VEE FAW AH", "terr"],
+  // Naming rhythms
+  ["Sinus rhythm", "SAI·nuhs RI·thuhm", "naming"],
+  ["Sinus tachycardia", "SAI·nuhs ta·ki·KAH·dee·uh", "naming"],
+  ["Sinus bradycardia", "SAI·nuhs bra·di·KAH·dee·uh", "naming"],
+  ["Sinus arrhythmia", "SAI·nuhs uh·RITH·mee·uh", "naming"],
+  ["Arrhythmia", "uh·RITH·mee·uh", "naming"],
+  ["Dysrhythmia", "dis·RITH·mee·uh", "naming"],
+  ["Wandering atrial pacemaker", "WON·duh·ring AY·tree·uhl PAYS·may·kuh", "naming"],
+  ["Multifocal atrial tachycardia", "muhl·tee·FOH·kuhl AY·tree·uhl ta·ki·KAH·dee·uh", "naming"],
+  ["Junctional rhythm", "JUHNGK·shuh·nuhl RI·thuhm", "naming"],
+  ["Idioventricular rhythm", "i·dee·oh·ven·TRIK·yuh·luh RI·thuhm", "naming"],
+  ["Accelerated idioventricular rhythm", "ak·SEL·uh·ray·tid i·dee·oh·ven·TRIK·yuh·luh RI·thuhm", "naming"],
+  ["Ventricular fibrillation (VF)", "ven·TRIK·yuh·luh fi·bri·LAY·shuhn", "naming"],
+  ["Asystole", "ay·SIS·tuh·lee", "naming"],
+  // Cardiac action potentials
+  ["Action potential", "AK·shuhn puh·TEN·shuhl", "ap"],
+  ["Automaticity", "aw·tuh·muh·TIS·i·tee", "ap"],
+  ["Conductivity", "kon·duhk·TIV·i·tee", "ap"],
+  ["Excitability", "ik·sai·tuh·BIL·i·tee", "ap"],
+  ["Refractory period", "ri·FRAK·tuh·ree PEER·ee·uhd", "ap"],
+  ["Absolute refractory period", "AB·suh·loot ri·FRAK·tuh·ree PEER·ee·uhd", "ap"],
+  ["Relative refractory period", "REL·uh·tiv ri·FRAK·tuh·ree PEER·ee·uhd", "ap"],
+  ["Plateau", "PLA·toh", "ap"],
+  ["Threshold", "THRESH·hohld", "ap"],
+  ["Resting membrane potential", "RES·ting MEM·brayn puh·TEN·shuhl", "ap"],
+  ["Cardiomyocyte", "kah·dee·oh·MAI·uh·sait", "ap"],
+  ["Gap junctions", "GAP JUHNGK·shuhnz", "ap"],
+  // Heart basics
+  ["SA node", "ES AY NOHD", "heart"],
+  ["Sinoatrial", "sai·noh·AY·tree·uhl", "heart"],
+  ["AV node", "AY VEE NOHD", "heart"],
+  ["Atrioventricular", "ay·tree·oh·ven·TRIK·yuh·luh", "heart"],
+  ["Bundle of His", "BUHN·duhl uhv HIS", "heart"],
+  ["Purkinje fibres", "puh·KIN·jee FAI·buhz", "heart"],
+  ["Bachmann's bundle", "BAHK·muhnz BUHN·duhl", "heart"],
+  ["Fascicles", "FAS·i·kuhlz", "heart"],
+  ["Tricuspid valve", "trai·KUHS·pid VALV", "heart"],
+  ["Mitral valve", "MAI·truhl VALV", "heart"],
+  ["Aorta", "ay·AW·tuh", "heart"],
+  ["Pulmonary veins", "PUHL·muh·nuh·ree VAYNZ", "heart"],
+  ["Vena cava", "VEE·nuh KAH·vuh", "heart"],
+  // ACS
+  ["Acute coronary syndrome (ACS)", "uh·KYOOT KOR·uh·nuh·ree SIN·drohm", "acs"],
+  ["Infarction", "in·FAHK·shuhn", "acs"],
+  ["Hyperacute T waves", "hai·puh·ruh·KYOOT TEE WAYVZ", "acs"],
+  ["Troponin", "TROH·puh·nin", "acs"],
+  ["Biomarkers", "BAI·oh·mah·kuhz", "acs"],
+  ["NSTEMI", "EN·stem·ee", "acs"],
+  ["Unstable angina", "uhn·STAY·buhl an·JAI·nuh", "acs"],
+  ["Cardiogenic shock", "kah·dee·oh·JEN·ik SHOK", "acs"],
+  ["Cardiac tamponade", "KAH·dee·ak tam·puh·NAHD", "acs", ["tamponade"]],
+  ["Papillary muscle", "PAP·i·luh·ree MUHS·uhl", "acs"],
+  ["Thromboemboli", "throm·boh·EM·buh·lai", "acs"],
+  ["Infranodal block", "in·fruh·NOH·duhl BLOK", "acs"],
+  // Step 6: STEMI criteria and mimics
+  ["STEMI", "STEM·ee", "stemi"],
+  ["STEMI mimic", "STEM·ee MIM·ik", "stemi"],
+  ["Pericarditis", "pe·ri·kah·DAI·tuhs", "stemi"],
+  ["Brugada syndrome", "broo·GAH·duh SIN·drohm", "stemi"],
+  ["Wellens syndrome", "WEL·uhnz SIN·drohm", "stemi"],
+  ["de Winter pattern", "duh WIN·tuh PAT·uhn", "stemi", ["de Winter"]],
+  ["Sgarbossa criteria", "sgah·BOS·uh krai·TEER·ee·uh", "stemi"],
+  ["Smith-modified Sgarbossa", "SMITH MOD·i·faid sgah·BOS·uh", "stemi"],
+  ["Concordant", "kuhn·KAW·duhnt", "stemi"],
+  ["Discordant", "dis·KAW·duhnt", "stemi"],
+  ["Concave", "kon·KAYV", "stemi"],
+  ["Convex", "kon·VEKS", "stemi"],
+  ["Tombstone", "TOOM·stohn", "stemi"],
+  ["Dissection", "di·SEK·shuhn", "stemi"],
+  ["Hypothermia", "hai·poh·THER·mee·uh", "stemi"],
+  ["Osborn wave", "OZ·bawn WAYV", "stemi"],
+  ["Cardioversion", "kah·dee·oh·VER·zhuhn", "stemi"],
+  // Step 3: bundle branch blocks and WPW
+  ["Bundle branch block", "BUHN·duhl BRAHNCH BLOK", "bbb"],
+  ["RBBB (right bundle branch block)", "RAIT BUHN·duhl BRAHNCH BLOK", "bbb"],
+  ["LBBB (left bundle branch block)", "LEFT BUHN·duhl BRAHNCH BLOK", "bbb"],
+  ["LAFB (left anterior fascicular block)", "LEFT an·TEER·ee·uh fuh·SIK·yuh·luh BLOK", "bbb"],
+  ["LPFB (left posterior fascicular block)", "LEFT pos·TEER·ee·uh fuh·SIK·yuh·luh BLOK", "bbb"],
+  ["Hemiblock", "HEM·ee·blok", "bbb"],
+  ["Bifascicular block", "bai·fuh·SIK·yuh·luh BLOK", "bbb"],
+  ["Monophasic", "mon·oh·FAY·zik", "bbb"],
+  ["Delta wave", "DEL·tuh WAYV", "bbb"],
+  ["WPW (Wolff–Parkinson–White)", "WOOLF PAH·kin·suhn WAIT", "bbb"],
+  ["LGL (Lown–Ganong–Levine)", "LOWN GAN·ong luh·VAIN", "bbb"],
+  ["Bundle of Kent", "BUHN·duhl uhv KENT", "bbb"],
+  ["James fibres", "JAYMZ FAI·buhz", "bbb"],
+  ["Accessory pathway", "uhk·SES·uh·ree PAHTH·way", "bbb"],
+  // Step 4: atrial enlargement and hypertrophy
+  ["Atrial enlargement", "AY·tree·uhl in·LAHJ·muhnt", "enlarge"],
+  ["P mitrale", "PEE mai·TRAH·lee", "enlarge"],
+  ["P pulmonale", "PEE puhl·muh·NAH·lee", "enlarge"],
+  ["Biatrial enlargement", "bai·AY·tree·uhl in·LAHJ·muhnt", "enlarge"],
+  ["Left ventricular hypertrophy (LVH)", "LEFT ven·TRIK·yuh·luh hai·PER·truh·fee", "enlarge"],
+  ["Right ventricular hypertrophy (RVH)", "RAIT ven·TRIK·yuh·luh hai·PER·truh·fee", "enlarge"],
+  ["Sokolow–Lyon criteria", "SOH·kuh·loh LAI·uhn krai·TEER·ee·uh", "enlarge"],
+  ["Cornell criteria", "kaw·NEL krai·TEER·ee·uh", "enlarge"],
+  ["Strain pattern", "STRAYN PAT·uhn", "enlarge", ["strain"]],
+  // SA node, AF and flutter
+  ["Atrial fibrillation (AF)", "AY·tree·uhl fi·bri·LAY·shuhn", "atria"],
+  ["Atrial flutter", "AY·tree·uhl FLUHT·uh", "atria"],
+  ["Focal atrial tachycardia", "FOH·kuhl AY·tree·uhl ta·ki·KAH·dee·uh", "atria"],
+  ["Tachydysrhythmia", "ta·kee·dis·RITH·mee·uh", "atria"],
+  ["Synchronised cardioversion", "SING·kruh·naizd kah·dee·oh·VER·zhuhn", "atria"],
+  ["Valsalva manoeuvre", "val·SAL·vuh muh·NOO·vuh", "atria"],
+  ["Metoprolol", "muh·TOH·pruh·lol", "atria"],
+  ["Amiodarone", "a·mee·OH·duh·rohn", "atria"],
+  // AV blocks
+  ["First degree heart block", "FERST di·GREE HAHT BLOK", "avhb"],
+  ["Wenckebach (Mobitz I)", "WENK·uh·bahk (MOH·bits WUHN)", "avhb"],
+  ["Mobitz II", "MOH·bits TOO", "avhb"],
+  ["Complete heart block", "kuhm·PLEET HAHT BLOK", "avhb"],
+  ["AV dissociation", "AY VEE di·soh·see·AY·shuhn", "avhb"],
+  ["Escape rhythm", "i·SKAYP RI·thuhm", "avhb"],
+  ["Myocarditis", "mai·oh·kah·DAI·tuhs", "avhb"],
+  // AVNRT, AVRT, VT, long QT and PVCs
+  ["SVT (supraventricular tachycardia)", "soo·pruh·ven·TRIK·yuh·luh ta·ki·KAH·dee·uh", "svt"],
+  ["AVNRT (AV nodal re-entrant tachycardia)", "AY VEE NOH·duhl ree·EN·truhnt ta·ki·KAH·dee·uh", "svt"],
+  ["AVRT (atrioventricular re-entrant tachycardia)", "ay·tree·oh·ven·TRIK·yuh·luh ree·EN·truhnt ta·ki·KAH·dee·uh", "svt"],
+  ["Re-entry", "ree·EN·tree", "svt"],
+  ["Orthodromic", "aw·thuh·DROM·ik", "svt"],
+  ["Antidromic", "an·tee·DROM·ik", "svt"],
+  ["Ventricular tachycardia (VT)", "ven·TRIK·yuh·luh ta·ki·KAH·dee·uh", "svt"],
+  ["Monomorphic", "mon·oh·MAW·fik", "svt"],
+  ["Polymorphic", "pol·ee·MAW·fik", "svt"],
+  ["Torsades de pointes", "taw·SAHD duh PWANT", "svt"],
+  ["Long QT syndrome", "LONG KYOO TEE SIN·drohm", "svt"],
+  ["Bigeminy", "bai·JEM·i·nee", "svt"],
+  ["Trigeminy", "trai·JEM·i·nee", "svt"],
+  ["Couplet", "KUHP·luht", "svt"],
+  ["Adenosine", "uh·DEN·uh·seen", "svt"],
+  ["Magnesium", "mag·NEE·zee·uhm", "svt"],
+  ["Quetiapine", "kwuh·TAI·uh·peen", "svt"],
+  // Heart failure and pericarditis
+  ["Heart failure", "HAHT FAY·lyuh", "hf"],
+  ["Hyperplasia", "hai·puh·PLAY·zhuh", "hf"],
+  ["Concentric hypertrophy", "kuhn·SEN·trik hai·PER·truh·fee", "hf"],
+  ["Eccentric hypertrophy", "ik·SEN·trik hai·PER·truh·fee", "hf"],
+  ["Diastolic dysfunction", "dai·uh·STOL·ik dis·FUHNGK·shuhn", "hf"],
+  ["Systolic dysfunction", "sis·TOL·ik dis·FUHNGK·shuhn", "hf"],
+  ["Remodelling", "ree·MOD·uh·ling", "hf"],
+  ["Pericardial", "pe·ri·KAH·dee·uhl", "hf"],
+  ["Cardiomyopathy", "kah·dee·oh·mai·OP·uh·thee", "hf"],
+  ["Rheumatoid arthritis", "ROO·muh·toyd ah·THRAI·tuhs", "hf"],
+  ["Diuretics", "dai·yuh·RET·iks", "hf"],
+  ["Tricuspid insufficiency", "trai·KUHS·pid in·suh·FISH·uhn·see", "hf"],
+  // Hyperkalaemia
+  ["Hyperkalaemia", "hai·puh·kuh·LEE·mee·uh", "lytes"],
+  ["Hypokalaemia", "hai·poh·kuh·LEE·mee·uh", "lytes"],
+  ["Potassium", "puh·TAS·ee·uhm", "lytes"],
+  ["Rhabdomyolysis", "rab·doh·mai·OL·uh·sis", "lytes"],
+  ["Spironolactone", "spai·ruh·noh·LAK·tohn", "lytes"],
+  ["Salbutamol", "sal·BYOO·tuh·mol", "lytes"],
+  ["Sodium bicarbonate", "SOH·dee·uhm bai·KAH·buh·nayt", "lytes"],
+  ["Nebulised", "NEB·yuh·laizd", "lytes"],
+  // Cardiac pharmacology
+  ["Pharmacokinetics", "fah·muh·koh·ki·NET·iks", "pharm"],
+  ["Pharmacodynamics", "fah·muh·koh·dai·NAM·iks", "pharm"],
+  ["Vaughan Williams classification", "VAWN WIL·yuhmz klas·i·fi·KAY·shuhn", "pharm", ["Vaughan Williams"]],
+  ["ACE inhibitor", "AYS in·HIB·i·tuh", "pharm"],
+  ["Angiotensin", "an·jee·oh·TEN·sin", "pharm"],
+  ["Aldosterone", "al·DOS·tuh·rohn", "pharm"],
+  ["Enalapril", "e·NAL·uh·pril", "pharm"],
+  ["Cilazapril", "si·LAZ·uh·pril", "pharm"],
+  ["Lisinopril", "lai·SIN·uh·pril", "pharm"],
+  ["Perindopril", "puh·RIN·doh·pril", "pharm"],
+  ["Quinapril", "KWIN·uh·pril", "pharm"],
+  ["Candesartan", "kan·duh·SAH·tan", "pharm"],
+  ["Bisoprolol", "bai·SOH·pruh·lol", "pharm"],
+  ["Amlodipine", "am·LOH·di·peen", "pharm"],
+  ["Felodipine", "fuh·LOH·di·peen", "pharm"],
+  ["Diltiazem", "dil·TAI·uh·zem", "pharm"],
+  ["Verapamil", "vuh·RAP·uh·mil", "pharm"],
+  ["Furosemide", "fyoo·ROH·suh·maid", "pharm"],
+  ["Bumetanide", "byoo·MET·uh·naid", "pharm"],
+  ["Bendroflumethiazide", "ben·droh·floo·muh·THAI·uh·zaid", "pharm"],
+  ["Chlortalidone", "klaw·TAL·i·dohn", "pharm"],
+  ["Indapamide", "in·DAP·uh·maid", "pharm"],
+  ["Atorvastatin", "uh·TAW·vuh·stat·in", "pharm"],
+  ["Simvastatin", "SIM·vuh·stat·in", "pharm"],
+  ["Rosuvastatin", "roh·SOO·vuh·stat·in", "pharm"],
+  ["Pravastatin", "PRAV·uh·stat·in", "pharm"],
+  ["Ezetimibe", "uh·ZET·i·maib", "pharm"],
+  ["Nitrates", "NAI·trayts", "pharm"],
+  ["Cardioselective", "kah·dee·oh·suh·LEK·tiv", "pharm"],
+  ["Vasodilation", "vay·zoh·dai·LAY·shuhn", "pharm"],
+  // Atherosclerosis and fibrinolysis
+  ["Atherosclerosis", "ath·uh·roh·skluh·ROH·sis", "lysis"],
+  ["Endothelium", "en·doh·THEE·lee·uhm", "lysis"],
+  ["Adventitia", "ad·ven·TISH·ee·uh", "lysis"],
+  ["Macrophages", "MAK·roh·fay·juhz", "lysis"],
+  ["Monocytes", "MON·oh·saits", "lysis"],
+  ["Leukocyte", "LOO·kuh·sait", "lysis"],
+  ["Virchow's triad", "FEER·kohz TRAI·ad", "lysis"],
+  ["Hypercoagulability", "hai·puh·koh·ag·yuh·luh·BIL·i·tee", "lysis"],
+  ["Aspirin", "AS·prin", "lysis"],
+  ["Clopidogrel", "kloh·PID·oh·grel", "lysis"],
+  ["Heparin", "HEP·uh·rin", "lysis"],
+  ["Enoxaparin", "ee·nok·suh·PA·rin", "lysis"],
+  ["Thromboxane", "throm·BOK·sayn", "lysis"],
+  ["Fibrinogen", "fai·BRIN·uh·juhn", "lysis"],
+  ["Fibrinolysis", "fai·bri·NOL·uh·sis", "lysis"],
+  ["Tenecteplase", "ten·EK·tuh·playz", "lysis"],
+  ["Plasminogen", "plaz·MIN·uh·juhn", "lysis"],
+  ["Reperfusion", "ree·puh·FYOO·zhuhn", "lysis"],
+  // Pacemakers, ICDs and monitors
+  ["Pacemaker", "PAYS·may·kuh", "devices"],
+  ["Pacing spike", "PAY·sing SPAIK", "devices"],
+  ["ICD (implantable cardioverter defibrillator)", "im·PLAHN·tuh·buhl KAH·dee·oh·ver·tuh dee·FIB·ri·lay·tuh", "devices"],
+  ["Biventricular", "bai·ven·TRIK·yuh·luh", "devices"],
+  ["Resynchronisation", "ree·sing·kruh·nai·ZAY·shuhn", "devices"],
+  ["Holter monitor", "HOHL·tuh MON·i·tuh", "devices", ["Holter"]],
+  ["Twiddler's syndrome", "TWID·luhz SIN·drohm", "devices"],
+  ["Chronotropic incompetence", "kron·uh·TROH·pik in·KOM·puh·tuhns", "devices"],
+  ["Defibrillation", "dee·fib·ri·LAY·shuhn", "devices"],
+  // Congenital heart disease and cardiomyopathies
+  ["Tetralogy of Fallot", "te·TRAL·uh·jee uhv fuh·LOH", "cmo"],
+  ["Eisenmenger syndrome", "AI·zuhn·meng·uh SIN·drohm", "cmo"],
+  ["Ebstein's anomaly", "EB·stainz uh·NOM·uh·lee", "cmo", ["Ebstein's"]],
+  ["Cyanotic", "sai·uh·NOT·ik", "cmo"],
+  ["Acyanotic", "ay·sai·uh·NOT·ik", "cmo"],
+  ["Transposition of the great arteries", "trans·puh·ZISH·uhn uhv thuh GRAYT AH·tuh·reez", "cmo", ["transposition"]],
+  ["Coarctation of the aorta", "koh·ahk·TAY·shuhn uhv thee ay·AW·tuh", "cmo", ["coarctation"]],
+  ["Patent ductus arteriosus (PDA)", "PAY·tuhnt DUHK·tuhs ah·teer·ee·OH·suhs", "cmo"],
+  ["Truncus arteriosus", "TRUHNG·kuhs ah·teer·ee·OH·suhs", "cmo"],
+  ["Tricuspid atresia", "trai·KUHS·pid uh·TREE·zhuh", "cmo"],
+  ["Pulmonary atresia", "PUHL·muh·nuh·ree uh·TREE·zhuh", "cmo"],
+  ["Pulmonary stenosis", "PUHL·muh·nuh·ree stuh·NOH·sis", "cmo"],
+  ["Hypoplastic left heart syndrome (HLHS)", "hai·poh·PLAS·tik LEFT HAHT SIN·drohm", "cmo"],
+  ["Endocardial cushion defect", "en·doh·KAH·dee·uhl KUSH·uhn DEE·fekt", "cmo"],
+  ["Hypertrophic cardiomyopathy (HCM)", "hai·puh·TROF·ik kah·dee·oh·mai·OP·uh·thee", "cmo"],
+  ["Dilated cardiomyopathy", "dai·LAY·tid kah·dee·oh·mai·OP·uh·thee", "cmo"],
+  ["Restrictive cardiomyopathy", "ri·STRIK·tiv kah·dee·oh·mai·OP·uh·thee", "cmo"],
+  ["Takotsubo cardiomyopathy", "tah·koh·TSOO·boh kah·dee·oh·mai·OP·uh·thee", "cmo", ["Takotsubo"]],
+  ["Peripartum cardiomyopathy", "pe·ri·PAH·tuhm kah·dee·oh·mai·OP·uh·thee", "cmo", ["peripartum"]],
+  ["Non-compaction", "non·kuhm·PAK·shuhn", "cmo"],
+  ["Channelopathies", "chan·uh·LOP·uh·theez", "cmo"],
+  // NZ CPG management by scope
+  ["Ticagrelor", "tai·KAG·ruh·law", "mgmt"],
+  ["Ondansetron", "on·DAN·suh·tron", "mgmt"],
+  ["Atropine", "AT·ruh·peen", "mgmt"],
+  ["Adrenaline", "uh·DREN·uh·lin", "mgmt"],
+  ["Metaraminol", "met·uh·RAM·i·nol", "mgmt"],
+  ["Labetalol", "luh·BET·uh·lol", "mgmt"]
+];
+
 /* ===================== REAL ECGs (for lecturers) =====================
    Add de-identified 12-leads here and they appear in Six Step under
    "Real ECGs". Put the image in the ecgs/ folder next to index.html.
@@ -2521,11 +2860,74 @@ function vlink(html) {
   if (!VLINK_RX) { const ps = VIDEO_LINKS.map(x => x.phrase).sort((a, b) => b.length - a.length).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); VLINK_RX = new RegExp(`(^|[^\\w-])(${ps.join("|")})(?![\\w])`, "gi"); }
   return html.replace(/(<a\b[^>]*>.*?<\/a>)|(<[^>]+>)|([^<]+)/gi, (m, a, tag, text) => a || tag || text.replace(VLINK_RX, (mm, pre, ph) => {
     const v = VIDEOS[VIDEO_LINKS.find(x => x.phrase.toLowerCase() === ph.toLowerCase()).v];
-    return `${pre}<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener" title="Watch: ${esc(v.title)} (opens YouTube)">${ph}${PLAY_SVG}</a>`;
+    return `${pre}<a class="vid" data-vid="${VIDEO_LINKS.find(x => x.phrase.toLowerCase() === ph.toLowerCase()).v}" href="${esc(v.url)}" target="_blank" rel="noopener" title="Watch: ${esc(v.title)}">${ph}${PLAY_SVG}</a>`;
   }));
 }
 const escV = s => vlink(esc(s));
-const vidBtn = key => { const v = VIDEOS[key]; return `<a class="vid vid-sec" href="${esc(v.url)}" target="_blank" rel="noopener">${PLAY_SVG}Watch: ${esc(v.title)}</a>`; };
+// "Watch the explainer": opens the video in a pop-up (see openVid)
+const vidBtn = key => { const v = VIDEOS[key]; return `<a class="vid vid-sec vid-explainer" data-vid="${key}" href="${esc(v.url)}" target="_blank" rel="noopener">${PLAY_SVG}<span><b>Watch the explainer</b><small>${esc(v.title)}</small></span></a>`; };
+const vidId = key => (VIDEOS[key].url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/) || [])[1];
+let vidOpen = false;
+// The claude.ai artifact viewer blocks iframes from other sites, so there the button just opens YouTube.
+const CAN_EMBED = !(window.claude && window.claude.hot) && !/claude(usercontent)?\.(ai|com|site)$/i.test(location.hostname);
+function openVid(key) {
+  const v = VIDEOS[key], id = v && vidId(key); if (!id || !CAN_EMBED) return false;
+  let m = document.getElementById("vidModal");
+  if (!m) {
+    m = document.createElement("div"); m.id = "vidModal"; m.className = "vid-modal"; m.hidden = true;
+    m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-labelledby", "vidTitle");
+    m.innerHTML = `<div class="vid-card"><div class="vid-head"><h2 id="vidTitle"></h2><button class="btn" id="vidClose" type="button">Close</button></div>
+      <div class="vid-frame"><iframe id="vidFrame" title="" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="vid-foot"><a id="vidYT" target="_blank" rel="noopener">Open in YouTube</a></p></div>`;
+    document.body.appendChild(m);
+    m.addEventListener("click", e => { if (e.target === m) closeVid(); });
+    $("#vidClose", m).onclick = closeVid;
+  }
+  $("#vidTitle", m).textContent = v.title; $("#vidFrame", m).title = v.title;
+  $("#vidFrame", m).src = `https://www.youtube.com/embed/${id}?playsinline=1&rel=0`;   // no autoplay, so the view counts
+  $("#vidYT", m).href = `https://www.youtube.com/watch?v=${id}`;
+  m._back = document.activeElement; m.hidden = false; vidOpen = true; document.body.classList.add("vid-lock");
+  const a = $("#lobbyMusic"); if (a && !a.paused) a.pause();
+  $("#vidClose", m).focus({ preventScroll: true });
+  return true;
+}
+function closeVid() {
+  const m = document.getElementById("vidModal"); if (!m || m.hidden) return;
+  $("#vidFrame", m).src = "about:blank";   // stops the video
+  m.hidden = true; vidOpen = false; document.body.classList.remove("vid-lock");
+  if (m._back && m._back.focus) m._back.focus({ preventScroll: true });
+  syncMusic();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-vid]"); if (!a || !VIDEOS[a.dataset.vid]) return;
+  if (openVid(a.dataset.vid)) e.preventDefault();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && vidOpen) closeVid(); });
+/* ---- pronunciations (pron.js): find guide terms in any text ---- */
+const PRON_MATCH = (() => {
+  const out = [], seen = new Set();
+  const add = (k, e) => {
+    k = k.trim(); if (k.length < 2 || seen.has(k.toLowerCase() + "|" + e[0])) return; seen.add(k.toLowerCase() + "|" + e[0]);
+    const cs = /[A-Z]/.test(k.slice(1));   // abbreviations and leads (AF, aVR, QTc) match case and all
+    const pat = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-–—]/g, "[-–— ]").replace(/'/g, "['’]");
+    out.push({ re: new RegExp("(?<![A-Za-z0-9])" + pat + "(?![A-Za-z0-9])", cs ? "g" : "gi"), e, len: k.length });
+  };
+  PRON.forEach(e => {
+    const base = e[0].replace(/\s*\(.*\)$/, ""), ab = (e[0].match(/\(([^)]+)\)/) || [])[1];
+    [e[0], base, ab, ...(e[3] || [])].filter(Boolean).forEach(k => { add(k, e); add(k.replace(/ (criteria|syndrome|artery)$/i, ""), e); });
+  });
+  return out.sort((a, b) => b.len - a.len);
+})();
+function pronFor(term) { const t = String(term).trim(); const m = PRON_MATCH.find(x => { x.re.lastIndex = 0; const r = x.re.exec(t); return r && r.index === 0 && r[0].length === t.length; }); return m ? m.e : null; }
+function pronsIn(text, max = 6) {
+  const t = String(text).replace(/<\/?[a-z][^>]*>/gi, " "), spans = [], used = new Set();
+  for (const x of PRON_MATCH) { x.re.lastIndex = 0; let r; while ((r = x.re.exec(t))) { const a = r.index, b = a + r[0].length; if (!spans.some(s => a < s.b && b > s.a)) { spans.push({ a, b, e: x.e }); } } }
+  return spans.sort((p, q) => p.a - q.a).filter(s => !used.has(s.e[0]) && used.add(s.e[0])).slice(0, max).map(s => s.e);
+}
+function sayItHTML(entries) {
+  if (!entries.length) return "";
+  return `<div class="say-it"><span class="say-lbl">Say it</span>${entries.map(e => `<span class="say-row"><b>${esc(e[0])}</b> <span class="say-pron">${esc(e[1])}</span></span>`).join("")}</div>`;
+}
 function ul(arr) { return `<ul>${arr.map(x => `<li>${escV(x)}</li>`).join("")}</ul>`; }
 
 /* ---------------- review cards (spaced repetition) ---------------- */
@@ -2607,7 +3009,7 @@ function runCards(play, cards, opts) {
       const verdict = flip ? "Answer" : skipped ? "Answer" : !need ? "Compare your answer" : n >= need ? "You got the key points" : `You got ${n} of ${need} key points`;
       const r = cardsAll()[c.id];
       const vids = (TOPIC_VIDEOS[c.topic] || []).filter(k => k !== "song" || c.topic === "sixstep");
-      $("#rcRes", play).innerHTML = `<div class="verdict ${flip || skipped || !need ? "info" : n >= need ? "ok" : "no"}">${verdict}</div>${ul(c.a)}${c.id === "ss1" ? vidBtn("song") : c.topic === "heart" && /conduction/i.test(c.q) ? vidBtn("conduction") : c.topic === "heart" ? vidBtn("blood") : c.topic === "ap" && /phase|membrane|potential/i.test(c.q) ? vidBtn("ap") : c.topic === "waves" && /wave|interval|segment/i.test(c.q) ? vidBtn("waves") : c.topic === "axis" && /thumb|lead ii|axis/i.test(c.q) ? vidBtn("axis") : ""}
+      $("#rcRes", play).innerHTML = `<div class="verdict ${flip || skipped || !need ? "info" : n >= need ? "ok" : "no"}">${verdict}</div>${ul(c.a)}${sayItHTML(pronsIn(c.q + " " + [].concat(c.a).join(" ")))}${c.id === "ss1" ? vidBtn("song") : c.topic === "heart" && /conduction/i.test(c.q) ? vidBtn("conduction") : c.topic === "heart" ? vidBtn("blood") : c.topic === "ap" && /phase|membrane|potential/i.test(c.q) ? vidBtn("ap") : c.topic === "lytes" ? vidBtn("hyperk") : c.topic === "waves" && /wave|interval|segment/i.test(c.q) ? vidBtn("waves") : c.topic === "axis" && /thumb|lead ii|axis/i.test(c.q) ? vidBtn("axis") : ""}
         <p class="lbl rate-lbl">How well did you know it?</p>
         <div class="rate-row">${RATINGS.map(([k, l]) => `<button class="rate ${k} ${k === suggest ? "sug" : ""}" data-r="${k}"><b>${l}</b><span>${retry ? (k === "again" ? "again soon" : "done") : ivText(k === "again" ? 0 : nextIv(r, k))}</span></button>`).join("")}</div>
         <p class="small">${flip ? "Be honest: Good means you'd have said all of it." : `Suggested: <b>${RATINGS.find(x => x[0] === suggest)[1]}</b>.`} Keys 1–4 also work.</p>`;
@@ -2883,7 +3285,7 @@ function initTune() {
 }
 function syncMusic() {
   const a = $("#lobbyMusic"); if (!a) return;
-  const want = music.on && music.lobby && !document.hidden && !tunePlaying();
+  const want = music.on && music.lobby && !document.hidden && !tunePlaying() && !vidOpen;
   if (want && a.paused) startMusic(); else if (!want && !a.paused) a.pause();
   paintMusicBtn();
 }
@@ -3122,6 +3524,8 @@ const HOW = {
   "STEMI criteria": "Measure each lead's ST elevation at the J point against the baseline (1 small square = 1 mm). Then look for 2 or more contiguous leads over the cut-off: 2 mm in V1–V3, 1 mm everywhere else."
 };
 const CALIP = { "Regularity": "rr", "Rate": "rr", "PR interval": "pr", "QRS": "qrs", "QRS morphology": "qrs", "QT": "qt", "Q waves": "q", "Atrial enlargement": "p" };
+// explainer videos at the start of a step: heart basics before Step 1, waves and intervals for Step 2, axis for Step 5
+const STEP_VIDEOS = { 1: "blood", 2: "waves", 5: "axis" };
 const howHTML = k => HOW[k] ? `<div class="how"><b>How to work it out:</b> ${HOW[k]}</div>` : "";
 // All three rate methods. Regular: they agree. Irregular: count x 6, and show why 300/1500 can't be trusted.
 function rateWays(t, tol) {
@@ -3455,19 +3859,21 @@ function runSixCase(root, c, ecgHTML, o = {}) {
     if (i >= Q.length) return finish();
     const q = Q[i]; const card = $("#sxCard");
     ECG.setCaliperMode(CALIP[q.title]);
+    // peaked T waves from hyperkalaemia: the explainer goes with the T wave feedback and the interpretation
+    function hyperkVid(q) { return c.truth.hyperK && /T waves|Interpretation/.test(q.title) ? `<div class="vid-row">${vidBtn("hyperk")}</div>` : ""; }
     const firstOfStep = !Q[i - 1] || Q[i - 1].step !== q.step;
-    card.innerHTML = `<p class="step-kicker">${q.step === 7 ? "Interpretation" : `Step ${q.step}`} · ${esc(q.title)}</p>${firstOfStep ? `<p class="lyric">${esc(lyricFor(q.step))}</p>` : ""}
+    card.innerHTML = `<p class="step-kicker">${q.step === 7 ? "Interpretation" : `Step ${q.step}`} · ${esc(q.title)}</p>${firstOfStep ? `<p class="lyric">${esc(lyricFor(q.step))}</p>` : ""}${firstOfStep && STEP_VIDEOS[q.step] && q.kind !== "info" ? `<div class="vid-row step-vid">${vidBtn(STEP_VIDEOS[q.step])}</div>` : ""}
       <h2 class="q">${esc(q.prompt)}</h2><div id="sxBody"></div><div id="sxRes"></div><div class="row"><button class="btn primary" id="sxNext" hidden>Next</button></div>`;
     const body = $("#sxBody"), res = $("#sxRes"), nx = $("#sxNext");
     const done = (ok) => {
       log.push({ q, ok });
-      res.innerHTML = `${ok === null ? "" : `<div class="verdict ${ok ? "ok" : "no"}">${ok ? hey(ECG.pick(["Ka pai!", "Tino pai!", "Spot on."])) : "Not quite."}</div>`}<div class="working">${q.explain || ""}</div>${howHTML(q.title)}${q.extra || ""}`;
+      res.innerHTML = `${ok === null ? "" : `<div class="verdict ${ok ? "ok" : "no"}">${ok ? hey(ECG.pick(["Ka pai!", "Tino pai!", "Spot on."])) : "Not quite."}</div>`}<div class="working">${q.explain || ""}</div>${howHTML(q.title)}${hyperkVid(q)}${q.extra || ""}`;
       ECG.wire(res);
       if (ok === true) { recordAnswer(true); if (canEarn) Station.earn(3); }
       nx.hidden = false; nx.textContent = i + 1 >= Q.length ? "See how you went" : "Next"; nx.focus({ preventScroll: true });
       nx.onclick = () => { i++; ask(); $("#sxCard").scrollIntoView({ block: "nearest" }); };
     };
-    if (q.kind === "info") { body.innerHTML = ""; res.innerHTML = `<div class="info-step">${q.explain}</div>${q.extra || ""}`; log.push({ q, ok: null }); nx.hidden = false; nx.textContent = i + 1 >= Q.length ? "See how you went" : "Next"; nx.onclick = () => { i++; ask(); }; return; }
+    if (q.kind === "info") { body.innerHTML = ""; res.innerHTML = `<div class="info-step">${q.explain}</div>${hyperkVid(q)}${q.extra || ""}`; log.push({ q, ok: null }); nx.hidden = false; nx.textContent = i + 1 >= Q.length ? "See how you went" : "Next"; nx.onclick = () => { i++; ask(); }; return; }
     if (q.kind === "mc" || q.kind === "reflect") {
       body.innerHTML = `<div class="opts ${q.opts.length === 2 ? "two" : q.opts.length === 4 && q.opts.every(o => o.length < 26) ? "four" : ""}">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>`;
       $$(".opt", body).forEach(b => b.onclick = () => {
@@ -3497,7 +3903,7 @@ function runSixCase(root, c, ecgHTML, o = {}) {
       body.innerHTML = `<p class="say-tip">Name the rhythm, then add your findings. Clear and succinct: "This ECG shows…"</p><textarea id="sxSay" rows="3" placeholder="Optional: type it as well as saying it"></textarea><div class="row"><button class="btn primary" id="sxShow">Show the model answer</button></div>`;
       $("#sxShow").onclick = () => {
         $("#sxShow").hidden = true; $("#sxSay").readOnly = true;
-        res.innerHTML = `<div class="interp-model">${esc(o.model || q.model)}</div>${o.note ? `<p class="small note-line">${o.note}</p>` : ""}<p class="lbl rate-lbl">How close was yours?</p><div class="self-row"><button class="rate good" data-s="2"><b>Nailed it</b></button><button class="rate hard" data-s="1"><b>Mostly</b></button><button class="rate again" data-s="0"><b>Missed bits</b></button></div>`;
+        res.innerHTML = `<div class="interp-model">${esc(o.model || q.model)}</div>${o.note ? `<p class="small note-line">${o.note}</p>` : ""}${hyperkVid(q)}<p class="lbl rate-lbl">How close was yours?</p><div class="self-row"><button class="rate good" data-s="2"><b>Nailed it</b></button><button class="rate hard" data-s="1"><b>Mostly</b></button><button class="rate again" data-s="0"><b>Missed bits</b></button></div>`;
         $$("[data-s]", res).forEach(b => b.onclick = () => { const sc = +b.dataset.s; log.push({ q, ok: sc > 0 }); if (sc > 0) recordAnswer(true); i++; ask(); });
       };
     }
@@ -4038,7 +4444,7 @@ function limbBeat(axis, ang) {
 function axisTool(host) {
   let axis = 60;
   const presets = [["Normal (+60°)", 60], ["Still normal (−20°)", -20], ["LAD (−60°)", -60], ["RAD (+120°)", 120], ["Extreme (−150°)", -150]];
-  host.innerHTML = `<div class="tool-axis"><div class="ax-left"><svg id="axWheel" viewBox="-120 -120 240 240" class="ax-wheel" role="slider" aria-label="Mean QRS axis in degrees" tabindex="0"></svg>
+  host.innerHTML = `<div class="vid-row">${vidBtn("axis")}</div><div class="tool-axis"><div class="ax-left"><svg id="axWheel" viewBox="-120 -120 240 240" class="ax-wheel" role="slider" aria-label="Mean QRS axis in degrees" tabindex="0"></svg>
     <input type="range" min="-180" max="180" step="1" value="60" id="axSlide" class="ax-slide" aria-label="Axis in degrees">
     <div class="ax-presets">${presets.map(([t, a]) => `<button class="chip" data-a="${a}">${t}</button>`).join("")}</div></div>
     <div class="ax-right"><div id="axRead" class="ax-read"></div><div id="axLeads" class="ax-leads"></div></div></div>
@@ -4140,7 +4546,7 @@ function apTool(host) {
   let on = "ph2";
   const c = ECG.build({ rhythm: "nsr", rate: 66, axis: "normal", pr: 0.16 });
   const b = ECG.beatTimes(c);
-  host.innerHTML = `<div class="ap-chips">${AP_VIEWS.map(v => `<button class="chip" data-v="${v.id}">${v.t}</button>`).join("")}</div>
+  host.innerHTML = `<div class="vid-row">${vidBtn("ap")}</div><div class="ap-chips">${AP_VIEWS.map(v => `<button class="chip" data-v="${v.id}">${v.t}</button>`).join("")}</div>
     <div class="ap-grid"><div><p class="lbl">Ventricular action potential</p><div id="apGraph"></div></div><div><p class="lbl">Conduction system</p><div id="apCond"></div></div></div>
     <div><p class="lbl">Lead II</p><div id="apEcg"></div></div><div id="apInfo" class="ap-info"></div>`;
   const apPath = () => { let d = ""; for (let t = 0; t <= 0.5; t += 0.002) { let v; if (t < 0.02) v = -90; else if (t < 0.04) v = -90 + 110 * (t - 0.02) / 0.02; else if (t < 0.06) v = 20 - 18 * (t - 0.04) / 0.02; else if (t < 0.26) v = 2 - 12 * (t - 0.06) / 0.2; else if (t < 0.36) { const x = (t - 0.26) / 0.1; v = -10 - 80 * (1 - Math.cos(x * Math.PI)) / 2; } else v = -90; d += (t ? "L" : "M") + (20 + t * 440).toFixed(1) + " " + (20 + (30 - v) * 1.2).toFixed(1); } return d; };
@@ -4510,7 +4916,7 @@ function initReview() {
           <button class="btn primary big-btn" id="rv-start">Start review</button>`
         : `<h2 class="review-main">All caught up</h2><p class="small">${upcoming ? `Next reviews ${diffDays(upcoming, t) === 1 ? "tomorrow" : "in " + diffDays(upcoming, t) + " days"}.` : "Nothing scheduled."} Try a Six Step ECG or a drill.</p>${counts.new ? `<button class="btn big-btn" id="rv-more">Learn some new cards</button>` : ""}`}
         <div class="row"><button class="btn big-btn" id="rv-six">Interpret a 12-lead (Six Step)</button></div>
-        <a class="hero-song" href="${VIDEOS.song.url}" target="_blank" rel="noopener">${PLAY_SVG}Sing along: the 6-step song</a>
+        <a class="hero-song" data-vid="song" href="${VIDEOS.song.url}" target="_blank" rel="noopener">${PLAY_SVG}Sing along: the 6-step song</a>
         <button class="link help-link" id="rv-help">New here? How Six Step works</button>
         <div class="today-row"><span class="tr-streak ${st.met ? "on" : ""}">${flame}<b>${st.cur ? `${st.cur}-day streak` : "No streak yet"}</b></span><span class="tr-today"><b>${Math.min(st.n, st.goal)} of ${st.goal}</b> today</span><span class="meter"><span class="k" style="width:${Math.min(100, st.n / st.goal * 100)}%"></span></span></div>
       </div>
@@ -4770,7 +5176,7 @@ function beep(freq, ms, when) {
   if (!hs.sound || !hs.audio) return;
   try { const ctx = hs.audio, t = ctx.currentTime + (when || 0); const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + ms / 1000 + 0.02); } catch (e) { }
 }
-function hsSetTerm() { if (hs.pos >= hs.deck.length) { hs.deck = shuffle(hs.deck); hs.pos = 0; } const it = hs.deck[hs.pos]; $("#hsTerm").textContent = it.t; $("#hsDesc").textContent = hs.showDesc ? it.d : ""; $("#hsDesc").hidden = !hs.showDesc; }
+function hsSetTerm() { if (hs.pos >= hs.deck.length) { hs.deck = shuffle(hs.deck); hs.pos = 0; } const it = hs.deck[hs.pos]; $("#hsTerm").textContent = it.t; const pr = pronFor(it.t); $("#hsSay").textContent = pr ? pr[1] : ""; $("#hsDesc").textContent = hs.showDesc ? it.d : ""; $("#hsDesc").hidden = !hs.showDesc; }
 const hsFmt = sec => Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
 async function hsStart() {
   hs.deck = shuffle(HS_TERMS); hs.pos = 0; hs.log = [];
@@ -4782,7 +5188,7 @@ async function hsStart() {
   const play = $("#hsPlay"); play.hidden = false; play.className = "hs-play";
   $("#hsEnd").textContent = "End"; $("#hsCount").textContent = ""; $("#hsDesc").hidden = false;
   hs.state = "countdown"; hs.lock = true; let n = 3; $("#hsTimer").textContent = ""; $("#hsDesc").textContent = "Hold the phone to your forehead, screen facing the group.";
-  const step = () => { if (hs.state !== "countdown") return; if (n > 0) { $("#hsTerm").textContent = String(n); beep(520, 120); n--; hs.timer = setTimeout(step, 900); } else { hs.state = "playing"; hs.lock = false; hs.endAt = performance.now() + hs.seconds * 1000; beep(880, 200); hsSetTerm(); $("#hsTimer").textContent = hsFmt(hs.seconds); $("#hsCount").textContent = "0"; hs.timer = setInterval(hsTick, 200); } };
+  const step = () => { if (hs.state !== "countdown") return; if (n > 0) { $("#hsTerm").textContent = String(n); $("#hsSay").textContent = ""; beep(520, 120); n--; hs.timer = setTimeout(step, 900); } else { hs.state = "playing"; hs.lock = false; hs.endAt = performance.now() + hs.seconds * 1000; beep(880, 200); hsSetTerm(); $("#hsTimer").textContent = hsFmt(hs.seconds); $("#hsCount").textContent = "0"; hs.timer = setInterval(hsTick, 200); } };
   step();
 }
 function hsTick() {
@@ -4793,7 +5199,7 @@ function hsTick() {
 function hsMark(got) {
   if (hs.state !== "playing" || hs.lock) return; hs.lock = true;
   hs.log.push({ it: hs.deck[hs.pos], got }); hs.pos++; $("#hsCount").textContent = String(hs.log.filter(x => x.got).length);
-  const play = $("#hsPlay"); play.classList.add(got ? "flash-got" : "flash-pass"); $("#hsTerm").textContent = got ? "Ka pai!" : "Pass"; $("#hsDesc").textContent = "";
+  const play = $("#hsPlay"); play.classList.add(got ? "flash-got" : "flash-pass"); $("#hsTerm").textContent = got ? "Ka pai!" : "Pass"; $("#hsSay").textContent = ""; $("#hsDesc").textContent = "";
   if (got) { beep(880, 120); beep(1175, 160, 0.12); } else beep(300, 220);
   setTimeout(() => { if (hs.state !== "playing") return; play.classList.remove("flash-got", "flash-pass"); hsSetTerm(); hs.lock = false; }, 700);
 }
@@ -4807,14 +5213,14 @@ function hsFinish() {
   if (hs.state !== "playing" && hs.state !== "countdown") return;
   const wasPlaying = hs.state === "playing"; hs.state = "done"; clearInterval(hs.timer); clearTimeout(hs.timer);
   if (!wasPlaying) { hsStop(); hsSetup(); return; }
-  beep(330, 500); $("#hsPlay").classList.remove("flash-got", "flash-pass"); $("#hsTerm").textContent = "Time's up"; $("#hsDesc").textContent = ""; $("#hsTimer").textContent = "0:00";
+  beep(330, 500); $("#hsPlay").classList.remove("flash-got", "flash-pass"); $("#hsTerm").textContent = "Time's up"; $("#hsSay").textContent = ""; $("#hsDesc").textContent = ""; $("#hsTimer").textContent = "0:00";
   setTimeout(() => { if (hs.state !== "done") return; hs.state = "done-shown"; hsStop(); hsResults(); }, 1200);
 }
 function hsResults() {
   setLobby(true);
   const got = hs.log.filter(x => x.got).length, passed = hs.log.length - got; const perMin = got / (hs.seconds / 60);
   gamesRoot().innerHTML = `<div class="card done">${hostPic(1, "done-pic", "width:110px")}<h2>${perMin >= 6 ? "Whetū nui!" : perMin >= 4 ? "Tino pai!" : got ? "Mahi pai!" : "Time's up"}</h2><p class="hs-score">${plural(got, "card")}</p><p class="small">${passed ? passed + " passed." : hs.log.length ? "No passes." : "No cards played."}</p>
-    <ul class="hs-list">${hs.log.map(x => `<li class="${x.got ? "got" : "pass"}"><span class="mk">${x.got ? "✓" : "–"}</span><span>${esc(x.it.t)}</span></li>`).join("")}</ul>
+    <ul class="hs-list">${hs.log.map(x => `<li class="${x.got ? "got" : "pass"}"><span class="mk">${x.got ? "✓" : "–"}</span><span>${esc(x.it.t)}${(p => p ? `<small class="hs-list-say">${esc(p[1])}</small>` : "")(pronFor(x.it.t))}</span></li>`).join("")}</ul>
     <div class="row"><button class="btn primary" id="hsAgain">Next player</button><button class="btn" id="hsSettings">Change settings</button><button class="btn" data-home>Home</button></div></div>`;
   $("#hsAgain").onclick = () => { hsSetup(); $("#hsShowDesc").checked = hs.showDesc; $("#hsSound").checked = hs.sound; hsStart(); };
   $("#hsSettings").onclick = hsSetup; $("[data-home]", gamesRoot()).onclick = goHome;
